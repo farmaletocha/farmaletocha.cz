@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/images/favicon-192.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" as="image" href="assets/images/farm/DSC07933-final.webp" imagesrcset="assets/images/farm/DSC07933-final-480.webp 480w, assets/images/farm/DSC07933-final-800.webp 800w, assets/images/farm/DSC07933-final.webp 1280w" imagesizes="(max-width: 720px) calc(100vw - 30px), (max-width: 940px) 560px, (max-width: 1120px) 46vw, 560px" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261102-empty-content">
+  <link rel="stylesheet" href="styles.css?v=20261129-timelapse">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
@@ -203,7 +203,7 @@
                 <button type="button" data-hero-select="blackcurrants" aria-label="Zobrazit: Černý rybíz" aria-pressed="false" aria-controls="hero-photos"><span></span></button>
                 <button type="button" data-hero-select="plums" aria-label="Zobrazit: Švestky" aria-pressed="false" aria-controls="hero-photos"><span></span></button>
               </div>
-              <button class="hero__pause" type="button" data-hero-toggle aria-label="Pozastavit střídání fotografií" aria-controls="hero-photos">Ⅱ</button>
+              <button class="hero__pause" type="button" data-hero-toggle data-state="playing" aria-label="Pozastavit střídání fotografií" aria-controls="hero-photos"><svg class="media-icon media-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="media-icon media-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button>
             </div>
             <p class="hero__feedback" data-hero-feedback role="status" hidden></p>
           </div>
@@ -245,7 +245,7 @@
       <div class="container story__grid">
         <div class="story__media reveal">
           <figure class="story__image story__image--main">
-            <img src="assets/images/farm/DSC01167-final.webp" srcset="assets/images/farm/DSC01167-final-640.webp 640w, assets/images/farm/DSC01167-final-1200.webp 1200w, assets/images/farm/DSC01167-final.webp 1920w" sizes="(max-width: 720px) calc(100vw - 30px), (max-width: 940px) calc(100vw - 48px), 600px" width="1920" height="1280" alt="Traktor s plnou přepravkou jablek mezi stromy v sadu Farmy Letocha" data-photo-id="DSC01167" loading="lazy">
+            <img src="assets/images/farm/honza-harvest-portrait-edited.webp" srcset="assets/images/farm/honza-harvest-portrait-edited-640.webp 640w, assets/images/farm/honza-harvest-portrait-edited-1200.webp 1200w, assets/images/farm/honza-harvest-portrait-edited.webp 1536w" sizes="(max-width: 720px) calc(100vw - 30px), (max-width: 940px) calc(100vw - 48px), 600px" width="1536" height="1024" alt="Muž při sklizni jablka ze stromu v sadu Farmy Letocha" data-photo-id="honza-harvest-portrait-edited" loading="lazy">
             <figcaption class="image-label">Sklizeň v našem sadu</figcaption>
           </figure>
           <figure class="story__image story__image--small">
@@ -374,7 +374,7 @@
 
         <article class="product-offer honey-offer reveal" id="med" aria-labelledby="med-nadpis" data-copy-group>
           <div class="product-offer__image honey-offer__image">
-            <img src="assets/images/honey-generated.webp" srcset="assets/images/honey-generated-640.webp 640w, assets/images/honey-generated-1200.webp 1200w, assets/images/honey-generated.webp 1536w" sizes="(max-width: 720px) calc(100vw - 30px), (max-width: 1288px) 42vw, 520px" width="1536" height="1024" alt="Ilustrace sklenice medu s dřevěnou naběračkou v sadu" loading="lazy">
+            <img src="assets/images/honey-dipper-generated.webp" srcset="assets/images/honey-dipper-generated-640.webp 640w, assets/images/honey-dipper-generated-1200.webp 1200w, assets/images/honey-dipper-generated.webp 1536w" sizes="(max-width: 720px) calc(100vw - 30px), (max-width: 1288px) 42vw, 520px" width="1536" height="1024" alt="Ilustrace sklenice medu s dřevěnou naběračkou v sadu" loading="lazy">
           </div>
           <div class="product-offer__copy honey-offer__copy">
             <p class="eyebrow">Také v nabídce</p>
@@ -553,6 +553,19 @@
           </div>
         </header>
 
+        <figure class="timelapse reveal" data-timelapse>
+          <div class="timelapse__frame">
+            <video class="timelapse__video" src="assets/video/orchard-timelapse-2026.mp4" poster="assets/video/orchard-timelapse-2026-poster.webp" width="960" height="540" muted loop playsinline preload="none" controls aria-label="Časosběr sadu od března do listopadu 2026" data-timelapse-video data-months='[[0,"Březen"],[2.4,"Duben"],[4.4,"Květen"],[8.4,"Červen"],[12.4,"Červenec"],[14.4,"Srpen"],[18.4,"Září"],[22.4,"Říjen"],[24.4,"Listopad"]]'></video>
+            <p class="image-label timelapse__month" data-timelapse-label aria-hidden="true" hidden><span>2026</span><strong data-timelapse-month>Březen</strong></p>
+            <button class="timelapse__toggle" type="button" data-timelapse-toggle data-state="paused" aria-label="Přehrát časosběr" hidden><svg class="media-icon media-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="media-icon media-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></button>
+          </div>
+          <figcaption class="timelapse__caption">
+            <p class="eyebrow"><span></span> Časosběr</p>
+            <h3>Sezona v sadu za půl minuty</h3>
+            <p>Od konce března do konce listopadu 2026 jsme sad fotili každý den ze stejného místa. Mladé stromky raší, zelenají se, na podzim shazují listí a sezonu uzavírá první sníh.</p>
+          </figcaption>
+        </figure>
+
         <div class="gallery">
           <button class="gallery__item gallery__item--tall reveal" type="button" data-gallery-src="assets/images/farm/DSC07950-final.webp" data-gallery-alt="Proutěný košík s jablky v trávě pod jabloní na Farmě Letocha" data-gallery-caption="Ze sadu do košíku">
             <img src="assets/images/farm/DSC07950-final.webp" srcset="assets/images/farm/DSC07950-final-480.webp 480w, assets/images/farm/DSC07950-final-800.webp 800w, assets/images/farm/DSC07950-final.webp 1280w" sizes="(max-width: 720px) calc(100vw - 30px), 31vw" width="1280" height="1920" alt="Proutěný košík s jablky v trávě pod jabloní na Farmě Letocha" data-photo-id="DSC07950" loading="lazy">
@@ -570,12 +583,16 @@
             <img src="assets/images/farm/DSC07917-final.webp" srcset="assets/images/farm/DSC07917-final-640.webp 640w, assets/images/farm/DSC07917-final-1200.webp 1200w, assets/images/farm/DSC07917-final.webp 1920w" sizes="(max-width: 720px) calc(100vw - 30px), 31vw" width="1920" height="1280" alt="Ruka držící červené jablko na větvi v sadu Farmy Letocha" data-photo-id="DSC07917" loading="lazy">
             <span class="gallery__caption">Přímo z větve</span>
           </button>
+          <button class="gallery__item reveal" type="button" data-gallery-src="assets/images/farm/honza-apple-crate.webp" data-gallery-alt="Bedna plná jablek v protisvětle, za ní traktor v sadu Farmy Letocha" data-gallery-caption="Plná bedna">
+            <img src="assets/images/farm/honza-apple-crate.webp" srcset="assets/images/farm/honza-apple-crate-640.webp 640w, assets/images/farm/honza-apple-crate-1200.webp 1200w, assets/images/farm/honza-apple-crate.webp 1920w" sizes="(max-width: 720px) calc(100vw - 30px), 31vw" width="1920" height="1280" alt="Bedna plná jablek v protisvětle, za ní traktor v sadu Farmy Letocha" data-photo-id="honza-apple-crate" loading="lazy">
+            <span class="gallery__caption">Plná bedna</span>
+          </button>
           <button class="gallery__item gallery__item--wide reveal" type="button" data-gallery-src="assets/images/farm/DSC01187-final.webp" data-gallery-alt="Výhled přes sad Farmy Letocha do krajiny při západu slunce" data-gallery-caption="Výhled ze sadu">
             <img src="assets/images/farm/DSC01187-final.webp" srcset="assets/images/farm/DSC01187-final-640.webp 640w, assets/images/farm/DSC01187-final-1200.webp 1200w, assets/images/farm/DSC01187-final.webp 1920w" sizes="(max-width: 720px) calc(100vw - 30px), 62vw" width="1920" height="1280" alt="Výhled přes sad Farmy Letocha do krajiny při západu slunce" data-photo-id="DSC01187" loading="lazy">
             <span class="gallery__caption">Výhled ze sadu</span>
           </button>
-          <button class="gallery__item reveal" type="button" data-gallery-src="assets/images/farm/DSC01181-final.webp" data-gallery-alt="Bedna čerstvě sklizených jablek před jabloněmi na Farmě Letocha" data-gallery-caption="Sklizeň jablek">
-            <img src="assets/images/farm/DSC01181-final.webp" srcset="assets/images/farm/DSC01181-final-640.webp 640w, assets/images/farm/DSC01181-final-1200.webp 1200w, assets/images/farm/DSC01181-final.webp 1920w" sizes="(max-width: 720px) calc(100vw - 30px), 31vw" width="1920" height="1280" alt="Bedna čerstvě sklizených jablek před jabloněmi na Farmě Letocha" data-photo-id="DSC01181" loading="lazy">
+          <button class="gallery__item gallery__item--wide reveal" type="button" data-gallery-src="assets/images/farm/DSC01181-final.webp" data-gallery-alt="Bedna čerstvě sklizených jablek před jabloněmi na Farmě Letocha" data-gallery-caption="Sklizeň jablek">
+            <img src="assets/images/farm/DSC01181-final.webp" srcset="assets/images/farm/DSC01181-final-640.webp 640w, assets/images/farm/DSC01181-final-1200.webp 1200w, assets/images/farm/DSC01181-final.webp 1920w" sizes="(max-width: 720px) calc(100vw - 30px), 62vw" width="1920" height="1280" alt="Bedna čerstvě sklizených jablek před jabloněmi na Farmě Letocha" data-photo-id="DSC01181" loading="lazy">
             <span class="gallery__caption">Sklizeň jablek</span>
           </button>
           <button class="gallery__item reveal" type="button" data-gallery-src="assets/images/farm/honza-blossom.webp" data-gallery-alt="Hmyz na květu jabloně v sadu" data-gallery-caption="Jaro v detailu">
@@ -586,8 +603,8 @@
             <img src="assets/images/farm/honza-spring-orchard.webp" srcset="assets/images/farm/honza-spring-orchard-640.webp 640w, assets/images/farm/honza-spring-orchard-1200.webp 1200w, assets/images/farm/honza-spring-orchard.webp 1920w" sizes="(max-width: 720px) calc(100vw - 30px), 31vw" width="1920" height="1280" alt="Travnatá cesta mezi rozkvetlými jabloněmi v sadu" data-photo-id="honza-spring-orchard" loading="lazy">
             <span class="gallery__caption">Když sad rozkvete</span>
           </button>
-          <button class="gallery__item reveal" type="button" data-gallery-src="assets/images/orchard-winter-honza-edited.webp" data-gallery-alt="Ovocný sad Farmy Letocha pokrytý jinovatkou" data-gallery-caption="Klid zimního sadu">
-            <img src="assets/images/orchard-winter-honza-edited.webp" srcset="assets/images/orchard-winter-honza-edited-768.webp 768w, assets/images/orchard-winter-honza-edited.webp 1536w" sizes="(max-width: 720px) calc(100vw - 30px), 31vw" width="1536" height="1024" alt="Ovocný sad Farmy Letocha pokrytý jinovatkou" loading="lazy">
+          <button class="gallery__item gallery__item--wide reveal" type="button" data-gallery-src="assets/images/orchard-winter-honza-edited.webp" data-gallery-alt="Ovocný sad Farmy Letocha pokrytý jinovatkou" data-gallery-caption="Klid zimního sadu">
+            <img src="assets/images/orchard-winter-honza-edited.webp" srcset="assets/images/orchard-winter-honza-edited-768.webp 768w, assets/images/orchard-winter-honza-edited.webp 1536w" sizes="(max-width: 720px) calc(100vw - 30px), 62vw" width="1536" height="1024" alt="Ovocný sad Farmy Letocha pokrytý jinovatkou" loading="lazy">
             <span class="gallery__caption">Klid zimního sadu</span>
           </button>
         </div>
@@ -761,7 +778,7 @@
   </a>
 
   <script src="content.js?v=20261102-season-switch" defer></script>
-  <script src="script.js?v=20261102-empty-content" defer></script>
+  <script src="script.js?v=20261129-timelapse" defer></script>
   <script src="analytics.js?v=20261101-root" defer></script>
 </body>
 </html>

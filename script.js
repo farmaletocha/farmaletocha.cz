@@ -660,6 +660,7 @@ if (lightbox && lightboxImage && lightboxCaption && typeof lightbox.showModal ==
     if (lightboxFeedback) lightboxFeedback.hidden = true;
   });
   lightboxImage.addEventListener("error", () => {
+    if (!lightboxImage.getAttribute("src")) return;
     lightbox.removeAttribute("aria-busy");
     lightboxImage.hidden = true;
     console.error("Nepodařilo se zobrazit fotografii z galerie.", lightboxImage.src);
@@ -742,7 +743,7 @@ const initializeHeroCarousel = (autoplay) => {
   };
 
   const updatePlayback = () => {
-    toggle.textContent = playing ? "Ⅱ" : "▶";
+    toggle.dataset.state = playing ? "playing" : "paused";
     toggle.setAttribute("aria-label", playing ? "Pozastavit střídání fotografií" : "Spustit střídání fotografií");
     caption.setAttribute("aria-live", playing ? "off" : "polite");
     carousel.dataset.playing = String(playing);
@@ -844,6 +845,74 @@ const initializeHeroCarousel = (autoplay) => {
   schedule();
 };
 
+const initializeTimelapse = () => {
+  const timelapse = document.querySelector("[data-timelapse]");
+  if (!timelapse) return;
+  const video = timelapse.querySelector("[data-timelapse-video]");
+  const toggle = timelapse.querySelector("[data-timelapse-toggle]");
+  const label = timelapse.querySelector("[data-timelapse-label]");
+  const month = timelapse.querySelector("[data-timelapse-month]");
+  const months = JSON.parse(video.dataset.months);
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let wanted = !motion.matches && navigator.connection?.saveData !== true;
+  let visible = !("IntersectionObserver" in window);
+
+  const updateMonth = () => {
+    const current = months.filter(([start]) => video.currentTime >= start).pop() ?? months[0];
+    if (month.textContent !== current[1]) month.textContent = current[1];
+  };
+
+  const updateToggle = () => {
+    const playing = !video.paused;
+    toggle.dataset.state = playing ? "playing" : "paused";
+    toggle.setAttribute("aria-label", playing ? "Pozastavit časosběr" : "Přehrát časosběr");
+    timelapse.dataset.playing = String(playing);
+  };
+
+  const sync = () => {
+    if (wanted && visible && !document.hidden) {
+      video.play().catch((error) => {
+        if (error.name === "AbortError") return;
+        wanted = false;
+        updateToggle();
+      });
+    } else if (!video.paused) {
+      video.pause();
+    }
+  };
+
+  video.controls = false;
+  video.muted = true;
+  toggle.addEventListener("click", () => {
+    wanted = video.paused;
+    if (wanted) visible = true;
+    sync();
+  });
+  ["play", "pause"].forEach((type) => video.addEventListener(type, updateToggle));
+  ["timeupdate", "seeked", "loadeddata"].forEach((type) => video.addEventListener(type, updateMonth));
+  video.addEventListener("error", () => {
+    toggle.hidden = true;
+    label.hidden = true;
+  });
+  motion.addEventListener("change", (event) => {
+    if (!event.matches) return;
+    wanted = false;
+    sync();
+  });
+  document.addEventListener("visibilitychange", sync);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    }, { threshold: 0.35 }).observe(video);
+  }
+  toggle.hidden = false;
+  label.hidden = false;
+  updateMonth();
+  updateToggle();
+  sync();
+};
+
 const showPageLoadError = (error) => {
   console.error("Nepodařilo se zobrazit obsah webu.", error);
   const message = document.querySelector("[data-content-error]");
@@ -852,6 +921,7 @@ const showPageLoadError = (error) => {
 };
 
 const contentReady = initializeContent();
+initializeTimelapse();
 contentReady
   .then(({ web }) => initializeHeroCarousel(web ? web.intro.rotate_fruit : true))
   .catch(showPageLoadError);

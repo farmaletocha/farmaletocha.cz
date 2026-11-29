@@ -35,9 +35,9 @@
 !/assets/images/
 /assets/images/*
 !/assets/images/favicon-192.png
-!/assets/images/honey-generated.webp
-!/assets/images/honey-generated-640.webp
-!/assets/images/honey-generated-1200.webp
+!/assets/images/honey-dipper-generated.webp
+!/assets/images/honey-dipper-generated-640.webp
+!/assets/images/honey-dipper-generated-1200.webp
 !/assets/images/logo-footer.png
 !/assets/images/logo-source.jpg
 !/assets/images/logo-transparent.png
@@ -53,9 +53,6 @@
 !/assets/images/orchard-winter-honza-edited-768.webp
 !/assets/images/farm/
 /assets/images/farm/*
-!/assets/images/farm/DSC01167-final.webp
-!/assets/images/farm/DSC01167-final-640.webp
-!/assets/images/farm/DSC01167-final-1200.webp
 !/assets/images/farm/DSC01170-final.webp
 !/assets/images/farm/DSC01170-final-640.webp
 !/assets/images/farm/DSC01170-final-1200.webp
@@ -83,6 +80,12 @@
 !/assets/images/farm/DSC07985-final.webp
 !/assets/images/farm/DSC07985-final-480.webp
 !/assets/images/farm/DSC07985-final-800.webp
+!/assets/images/farm/honza-harvest-portrait-edited.webp
+!/assets/images/farm/honza-harvest-portrait-edited-640.webp
+!/assets/images/farm/honza-harvest-portrait-edited-1200.webp
+!/assets/images/farm/honza-apple-crate.webp
+!/assets/images/farm/honza-apple-crate-640.webp
+!/assets/images/farm/honza-apple-crate-1200.webp
 !/assets/images/farm/honza-blossom.webp
 !/assets/images/farm/honza-blossom-640.webp
 !/assets/images/farm/honza-blossom-1200.webp
@@ -92,6 +95,10 @@
 !/assets/images/farm/honza-spring-view-edited.webp
 !/assets/images/farm/honza-spring-view-edited-640.webp
 !/assets/images/farm/honza-spring-view-edited-1200.webp
+!/assets/video/
+/assets/video/*
+!/assets/video/orchard-timelapse-2026.mp4
+!/assets/video/orchard-timelapse-2026-poster.webp
 
 !/new/
 /new/*
