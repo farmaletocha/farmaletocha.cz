@@ -1093,6 +1093,13 @@ h3 {
   font-size: 14px;
 }
 
+.current-offer__summary > p.current-offer__note {
+  margin: 0;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
 .current-offer__summary > p.current-offer__price {
   margin: 0;
   color: var(--ink);

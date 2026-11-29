@@ -306,12 +306,15 @@ const renderWeb = (data) => {
 
 const isSalesSeason = (data) => data.season_active !== false;
 
+const OFF_SEASON_NOTE = "Aktuálně nic nenabízíme.";
+
 const hasOfferPrice = (data) => isSalesSeason(data) && hasText(data.price) && hasText(data.price_subject);
 
 const renderOffer = (data) => {
   const seasonActive = isSalesSeason(data);
   const title = seasonActive ? data.title : data.off_season_title;
   const priceNote = seasonActive ? data.price_note : "";
+  const offSeasonNote = seasonActive ? "" : OFF_SEASON_NOTE;
   const labelText = seasonActive ? "Aktuální nabídka" : "Mimo sezonu";
   document.querySelectorAll("[data-sale-hours]").forEach((element) => {
     setText(element, seasonActive ? data.hours : "");
@@ -327,7 +330,7 @@ const renderOffer = (data) => {
   });
   const items = (data.varieties ?? []).filter((item) => hasText(item.name));
   const hasPrice = hasOfferPrice(data);
-  const hasSummary = [title, priceNote].some(hasText) || hasPrice || hasHours || hasArrangement;
+  const hasSummary = [title, priceNote, offSeasonNote].some(hasText) || hasPrice || hasHours || hasArrangement;
   const panel = document.querySelector("[data-current-offer]");
   panel.hidden = !data.enabled || (!hasSummary && !items.length);
   panel.replaceChildren();
@@ -347,6 +350,7 @@ const renderOffer = (data) => {
   const heading = createElement("h3", "", title ?? "");
   (hasText(title) ? heading : label).id = "aktualni-nabidka-nadpis";
   summary.append(label, heading);
+  if (hasText(offSeasonNote)) summary.append(createElement("p", "current-offer__note", offSeasonNote));
   if (hasPrice) {
     const price = createElement("p", "current-offer__price", `${data.price}${hasText(data.unit) ? " " : ""}`);
     if (hasText(data.unit)) price.append(createElement("span", "", data.unit));
