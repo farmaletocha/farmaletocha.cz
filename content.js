@@ -306,7 +306,7 @@ const renderWeb = (data) => {
 
 const isSalesSeason = (data) => data.season_active !== false;
 
-const OFF_SEASON_NOTE = "Aktuálně nic nenabízíme.";
+const OFF_SEASON_NOTE = "Aktuálně žádné ovoce nenabízíme.";
 
 const hasOfferPrice = (data) => isSalesSeason(data) && hasText(data.price) && hasText(data.price_subject);
 

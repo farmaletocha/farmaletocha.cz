@@ -204,7 +204,7 @@ content:
         label: Sezóna
         type: boolean
         required: true
-        description: Zapněte v prodejní sezoně. Vypnutí skryje cenu, poznámku k ceně, prodejní dobu, domluvu, popisy odrůd a automatické prodejní odpovědi ve FAQ a pod nadpis doplní větu „Aktuálně nic nenabízíme.“ Texty zůstanou uložené. Nadpis mimo sezonu a dostupnost odrůd zůstanou viditelné; samosběr má vlastní přepínač.
+        description: Zapněte v prodejní sezoně. Vypnutí skryje cenu, poznámku k ceně, prodejní dobu, domluvu, popisy odrůd a automatické prodejní odpovědi ve FAQ a pod nadpis doplní větu „Aktuálně žádné ovoce nenabízíme.“ Texty zůstanou uložené. Nadpis mimo sezonu a dostupnost odrůd zůstanou viditelné; samosběr má vlastní přepínač.
       - name: price
         label: Cena nebo cenové rozpětí
         type: string
