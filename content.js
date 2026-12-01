@@ -100,7 +100,8 @@ const validateWeb = (data) => {
   fruitKeys.forEach((key) => {
     const fruit = data.fruit?.[key];
     checkFields(fruit, ["name", "season", "description", "hero_title", "hero_description"], `fruit.${key}`, checkOptionalText);
-    check(Array.isArray(fruit.months) && fruit.months.every(isMonth), `Invalid season months: ${key}`);
+    const months = fruit.months ?? [];
+    check(Array.isArray(months) && months.every(isMonth), `Invalid season months: ${key}`);
     if (fruit.varieties != null) {
       check(Array.isArray(fruit.varieties), `Invalid fruit varieties: ${key}`);
       fruit.varieties.forEach((value) => checkOptionalText(value, `fruit.${key}.varieties`));
@@ -112,7 +113,8 @@ const validateWeb = (data) => {
     checkFields(month, ["title", "description"], "calendar", checkOptionalText);
     check(isMonth(month.month) && !months.has(Number(month.month)), "Invalid or repeated calendar month");
     months.add(Number(month.month));
-    check(Array.isArray(month.fruits) && month.fruits.every((key) => fruitKeys.includes(key)), "Invalid calendar fruit");
+    const fruits = month.fruits ?? [];
+    check(Array.isArray(fruits) && fruits.every((key) => fruitKeys.includes(key)), "Invalid calendar fruit");
   });
   return data;
 };
@@ -261,8 +263,9 @@ const renderWeb = (data) => {
     const chip = card.querySelector(".season-chip");
     setText(chip, fruit.season);
     chip.closest(".produce-card__topline").hidden = chip.hidden;
-    chip.dataset.months = fruit.months.join(",");
-    chip.classList.toggle("is-current", fruit.months.map(Number).includes(currentMonth));
+    const months = fruit.months ?? [];
+    chip.dataset.months = months.join(",");
+    chip.classList.toggle("is-current", months.map(Number).includes(currentMonth));
     card.hidden = ![fruit.name, fruit.description, fruit.season].some(hasText) && !names.length;
     const slide = document.querySelector(`[data-hero-slide="${key}"]`);
     slide.dataset.title = hasText(fruit.hero_title) ? fruit.hero_title : "";
@@ -272,7 +275,7 @@ const renderWeb = (data) => {
     control.setAttribute("aria-label", hasText(fruit.name) ? `Zobrazit: ${fruit.name}` : "Zobrazit fotografii ovoce");
   });
   const entries = (data.calendar ?? []).filter((entry) => [entry.title, entry.description].some(hasText) ||
-    entry.fruits.some((key) => hasText(data.fruit[key].name)));
+    (entry.fruits ?? []).some((key) => hasText(data.fruit[key].name)));
   const calendar = document.querySelector("[data-calendar]");
   calendar.replaceChildren(...entries.map((entry) => {
     const month = Number(entry.month);
@@ -283,7 +286,7 @@ const renderWeb = (data) => {
     const monthName = new Intl.DateTimeFormat("cs-CZ", { month: "long", timeZone: "UTC" })
       .format(new Date(Date.UTC(2026, month - 1, 1)));
     const fruits = createElement("div", "calendar__fruit");
-    entry.fruits.filter((key) => hasText(data.fruit[key].name)).forEach((key) => {
+    (entry.fruits ?? []).filter((key) => hasText(data.fruit[key].name)).forEach((key) => {
       fruits.append(
         createElement("span", `dot dot--${fruitColors[key]}`),
         document.createTextNode(` ${data.fruit[key].name} `)

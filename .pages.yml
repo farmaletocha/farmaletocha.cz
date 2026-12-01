@@ -107,7 +107,7 @@ content:
         label: Text v horním proužku
         type: string
         required: false
-        description: Krátká aktuální informace zobrazená úplně nahoře na webu. Prázdný text nebo pouze tečky, čárky a mezery skryjí celý proužek.
+        description: Krátká aktuální informace zobrazená úplně nahoře na webu. Pole může zůstat prázdné; prázdný text skryje celý proužek.
         options:
           maxlength: 120
 
@@ -209,7 +209,7 @@ content:
         label: Cena nebo cenové rozpětí
         type: string
         required: false
-        description: Například 10–24. Prázdné pole nebo pouze tečky, čárky a mezery se nezobrazí.
+        description: Například 10–24. Pole může zůstat prázdné; cena se pak nezobrazí.
       - name: price_subject
         label: Ovoce, ke kterému se cena vztahuje
         type: string
@@ -237,7 +237,7 @@ content:
         label: Nadpis nabídky v sezoně
         type: string
         required: false
-        description: Prázdné texty a texty obsahující pouze tečky, čárky a mezery se automaticky skryjí; po doplnění se znovu zobrazí.
+        description: Pole může zůstat prázdné. Prázdné texty se na webu nezobrazí; po doplnění se znovu objeví.
       - name: off_season_title
         label: Nadpis mimo sezonu
         type: string
@@ -320,7 +320,7 @@ content:
         label: Úvodní část
         type: object
         required: true
-        description: Prázdné texty a texty obsahující pouze tečky, čárky a mezery se na webu nezobrazují.
+        description: Všechna textová pole mohou zůstat prázdná; prázdné texty se na webu nezobrazí.
         fields:
           - name: location
             label: Lokalita nad nadpisem
@@ -381,7 +381,8 @@ content:
               - name: months
                 label: Měsíce sezony
                 type: select
-                required: true
+                required: false
+                description: Měsíce, kdy se štítek sezony u ovoce zvýrazní. Lze nechat prázdné.
                 options: &season-months
                   multiple: true
                   values: &month-values
@@ -432,7 +433,8 @@ content:
               - name: months
                 label: Měsíce sezony
                 type: select
-                required: true
+                required: false
+                description: Měsíce, kdy se štítek sezony u ovoce zvýrazní. Lze nechat prázdné.
                 options: *season-months
               - name: description
                 label: Popis ovoce
@@ -469,7 +471,8 @@ content:
               - name: months
                 label: Měsíce sezony
                 type: select
-                required: true
+                required: false
+                description: Měsíce, kdy se štítek sezony u ovoce zvýrazní. Lze nechat prázdné.
                 options: *season-months
               - name: description
                 label: Popis ovoce
@@ -506,7 +509,8 @@ content:
               - name: months
                 label: Měsíce sezony
                 type: select
-                required: true
+                required: false
+                description: Měsíce, kdy se štítek sezony u ovoce zvýrazní. Lze nechat prázdné.
                 options: *season-months
               - name: description
                 label: Popis ovoce
@@ -580,7 +584,8 @@ content:
           - name: fruits
             label: Ovoce v daném měsíci
             type: select
-            required: true
+            required: false
+            description: Lze nechat prázdné; měsíc se pak zobrazí jen s nadpisem a popisem.
             options:
               multiple: true
               values:
@@ -668,7 +673,7 @@ content:
           - name: answer
             label: Vlastní odpověď
             type: text
-            description: "Vyplňte při volbě Vlastní odpověď. Prázdná otázka nebo odpověď či pouze tečky, čárky a mezery skryjí celou položku. Odkaz vložte například jako [kontaktech](#kontakt). Povolené cíle jsou #farma, #ovoce, #med, #stromky, #samosber, #prijezd a #kontakt. HTML není podporováno. Automatické odpovědi se mění podle položky Nabídka a prodej."
+            description: "Vyplňte při volbě Vlastní odpověď. Prázdná otázka nebo odpověď skryje celou položku. Odkaz vložte například jako [kontaktech](#kontakt). Povolené cíle jsou #farma, #ovoce, #med, #stromky, #samosber, #prijezd a #kontakt. HTML není podporováno. Automatické odpovědi se mění podle položky Nabídka a prodej."
 
 settings:
   hide: true
